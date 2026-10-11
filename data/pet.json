@@ -1,12 +1,12 @@
 {
   "name": "Cimol",
   "level": 1,
-  "xp": 24,
-  "hunger": 89.97981166666668,
-  "happiness": 99.99314666666666,
-  "energy": 100,
-  "cleanliness": 99.99486,
-  "lastUpdate": 1791729260118,
+  "xp": 29,
+  "hunger": 100,
+  "happiness": 100,
+  "energy": 99.92586527777777,
+  "cleanliness": 99.95037916666666,
+  "lastUpdate": 1791729313496,
   "log": [
     {
       "id": "mv3xbz05jpttqy",
@@ -39,6 +39,14 @@
       "text": "tidurin",
       "icon": "😴",
       "time": 1791729259471
+    },
+    {
+      "id": "mv3xddu7intp27",
+      "by": "alyz",
+      "action": "feed",
+      "text": "kasih makan",
+      "icon": "🍖",
+      "time": 1791729312847
     }
   ]
 }
