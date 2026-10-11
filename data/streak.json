@@ -1,0 +1,13 @@
+{
+  "days": 1,
+  "lives": 3,
+  "lastCheck": "2026-10-11",
+  "history": [
+    {
+      "d": "2026-10-11",
+      "ok": true
+    }
+  ],
+  "best": 1,
+  "totalDays": 1
+}
