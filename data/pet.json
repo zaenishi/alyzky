@@ -1,12 +1,12 @@
 {
   "name": "Cimol",
   "level": 1,
-  "xp": 13,
-  "hunger": 93.99559333333333,
+  "xp": 18,
+  "hunger": 93.99009166666667,
   "happiness": 100,
-  "energy": 69.99632777777778,
-  "cleanliness": 79.99779666666667,
-  "lastUpdate": 1791729250645,
+  "energy": 69.99174305555556,
+  "cleanliness": 100,
+  "lastUpdate": 1791729253950,
   "log": [
     {
       "id": "mv3xbz05jpttqy",
@@ -23,6 +23,14 @@
       "text": "ajak main",
       "icon": "🎾",
       "time": 1791729250069
+    },
+    {
+      "id": "mv3xc3smef50l5",
+      "by": "jeje",
+      "action": "clean",
+      "text": "mandiin",
+      "icon": "🛁",
+      "time": 1791729253174
     }
   ]
 }
