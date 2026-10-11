@@ -1,0 +1,20 @@
+{
+  "name": "Cimol",
+  "level": 1,
+  "xp": 5,
+  "hunger": 100,
+  "happiness": 85,
+  "energy": 80,
+  "cleanliness": 80,
+  "lastUpdate": 1791729248001,
+  "log": [
+    {
+      "id": "mv3xbz05jpttqy",
+      "by": "jeje",
+      "action": "feed",
+      "text": "kasih makan",
+      "icon": "🍖",
+      "time": 1791729246965
+    }
+  ]
+}
