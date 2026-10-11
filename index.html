@@ -1266,6 +1266,107 @@ a{color:var(--gold);text-decoration:none}
 .rec-btn-cancel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff}
 .rec-btn:hover{transform:translateY(-2px)}
 
+/* ═══════════ LOC STATUS CARD (dalam tab Lokasi) ═══════════ */
+.loc-status-card{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;margin-bottom:14px;
+  background:linear-gradient(150deg,rgba(74,222,128,.15),rgba(142,230,200,.08));
+  border:1px solid rgba(74,222,128,.4);border-radius:14px;
+}
+.loc-status-card.idle{
+  background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border-color:rgba(255,255,255,.12);
+}
+.loc-status-card.idle .lsc-dot{background:#888;box-shadow:none;animation:none}
+.loc-status-card.idle .lsc-title{color:rgba(255,255,255,.7)}
+.lsc-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);flex-shrink:0;animation:locPulse 1.4s ease-in-out infinite;
+}
+.lsc-info{flex:1;min-width:0}
+.lsc-title{font-size:.86rem;font-weight:700;color:#8ee6c8;line-height:1.2}
+.lsc-sub{font-size:.68rem;color:rgba(255,255,255,.55);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsc-time{
+  font-size:.68rem;color:rgba(255,255,255,.55);
+  font-family:monospace;flex-shrink:0;padding:3px 8px;
+  border-radius:8px;background:rgba(0,0,0,.25);
+}
+
+/* ═══════════ LIVE CAMERA OVERLAY ═══════════ */
+.camera-overlay{
+  position:fixed;inset:0;z-index:17800;background:#000;
+  display:none;flex-direction:column;overflow:hidden;
+}
+.camera-overlay.show{display:flex;animation:cameraIn .3s ease}
+@keyframes cameraIn{from{opacity:0}to{opacity:1}}
+#cameraVideo{
+  flex:1;width:100%;object-fit:cover;background:#000;
+  min-height:0;
+}
+.camera-top{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top));
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);
+}
+.cam-ctrl{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.2rem;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.25);color:#fff;cursor:pointer;transition:.2s;
+  flex-shrink:0;
+}
+.cam-ctrl:hover{background:rgba(255,255,255,.25);transform:scale(1.05)}
+.cam-mode-switch{
+  display:flex;gap:4px;padding:4px;border-radius:50px;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);
+}
+.cam-mode{
+  padding:8px 16px;border-radius:50px;font-size:.78rem;font-weight:700;
+  color:rgba(255,255,255,.6);cursor:pointer;transition:.3s;white-space:nowrap;
+}
+.cam-mode.active{
+  background:linear-gradient(100deg,var(--rose-soft),var(--gold));
+  color:#2a0f1c;box-shadow:0 4px 14px -4px rgba(255,158,192,.8);
+}
+.camera-bottom{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  padding:22px;padding-bottom:calc(22px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);
+}
+.cam-timer{
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:#fff;
+  background:rgba(0,0,0,.6);padding:6px 16px;border-radius:50px;
+  display:none;align-items:center;gap:8px;backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);font-variant-numeric:tabular-nums;
+}
+.cam-timer.show{display:flex}
+.cam-timer .rec-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--red);
+  animation:liveBlink 1.2s ease-in-out infinite;
+}
+.cam-shutter{
+  width:74px;height:74px;border-radius:50%;border:4px solid rgba(255,255,255,.95);
+  background:transparent;cursor:pointer;position:relative;
+  transition:transform .15s;
+}
+.cam-shutter::after{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  background:#fff;transition:.25s cubic-bezier(.2,.9,.25,1);
+}
+.cam-shutter:hover{transform:scale(1.05)}
+.cam-shutter:active{transform:scale(.92)}
+.cam-shutter.recording::after{
+  background:var(--red);inset:20px;border-radius:8px;
+}
+.cam-shutter.recording{
+  animation:recShutterPulse 1.4s ease-in-out infinite;
+}
+@keyframes recShutterPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}
+  50%{box-shadow:0 0 0 14px rgba(239,68,68,0)}
+}
+
 /* ═══════════ RESPONSIVE ═══════════ */
 @media(max-width:600px){
   .page-section{padding:14px 0 110px}
@@ -1289,12 +1390,6 @@ a{color:var(--gold);text-decoration:none}
 <!-- ═══════════ BACKGROUND CANVAS ═══════════ -->
 <canvas id="stars"></canvas>
 <div id="progress"></div>
-
-<!-- ═══════════ LOCATION BADGE (auto) ═══════════ -->
-<div class="loc-badge" id="locBadge" title="Lokasi aktif & tersinkron">
-  <span class="pulse"></span>
-  <span>📍 Lokasi aktif</span>
-</div>
 
 <!-- ═══════════ MUSIC WIDGET ═══════════ -->
 <div class="music-widget" id="musicWidget" onclick="toggleMusic()">
@@ -1407,6 +1502,28 @@ a{color:var(--gold);text-decoration:none}
   <div class="rec-actions">
     <button class="rec-btn rec-btn-cancel" onclick="cancelRecording()">✕ Batal</button>
     <button class="rec-btn rec-btn-stop" onclick="stopRecording()">✓ Kirim</button>
+  </div>
+</div>
+
+<!-- ═══════════ LIVE CAMERA OVERLAY ═══════════ -->
+<div id="cameraOverlay" class="camera-overlay">
+  <video id="cameraVideo" autoplay playsinline muted></video>
+
+  <div class="camera-top">
+    <button class="cam-ctrl" onclick="closeCamera()" title="Tutup">✕</button>
+    <div class="cam-mode-switch">
+      <button id="camModePhoto" class="cam-mode active" onclick="setCamMode('photo')">📷 Foto</button>
+      <button id="camModeVideo" class="cam-mode" onclick="setCamMode('video')">🎥 Video</button>
+    </div>
+    <button class="cam-ctrl" onclick="flipCamera()" title="Balik kamera">🔄</button>
+  </div>
+
+  <div class="camera-bottom">
+    <div class="cam-timer" id="camTimer">
+      <span class="rec-dot"></span>
+      <span id="camTimerTxt">00:00</span>
+    </div>
+    <button class="cam-shutter" id="camShutter" onclick="camShutterClick()"></button>
   </div>
 </div>
 
@@ -1535,20 +1652,26 @@ a{color:var(--gold);text-decoration:none}
           <div class="bar"><div class="fill" id="uploadFill"></div></div>
         </div>
 
-        <div class="chat-media-menu" id="mediaMenu">
-          <button class="media-btn" onclick="pickImage()">
-            <span class="bi">📷</span><span class="bl">Gambar</span>
-          </button>
-          <button class="media-btn" onclick="pickVideo()">
-            <span class="bi">🎬</span><span class="bl">Video</span>
-          </button>
-          <button class="media-btn" id="voiceBtn" onclick="toggleRecording()">
-            <span class="bi">🎤</span><span class="bl" id="voiceLbl">Voice</span>
-          </button>
-          <button class="media-btn" onclick="sendMyLocation()">
-            <span class="bi">📍</span><span class="bl">Lokasi</span>
-          </button>
-        </div>
+<div class="chat-media-menu" id="mediaMenu">
+  <button class="media-btn" onclick="openCamera('photo')">
+    <span class="bi">📸</span><span class="bl">Foto</span>
+  </button>
+  <button class="media-btn" onclick="openCamera('video')">
+    <span class="bi">🎥</span><span class="bl">Rekam</span>
+  </button>
+  <button class="media-btn" onclick="pickImage()">
+    <span class="bi">🖼️</span><span class="bl">Galeri</span>
+  </button>
+  <button class="media-btn" onclick="pickVideo()">
+    <span class="bi">🎬</span><span class="bl">Video</span>
+  </button>
+  <button class="media-btn" id="voiceBtn" onclick="toggleRecording()">
+    <span class="bi">🎤</span><span class="bl" id="voiceLbl">Voice</span>
+  </button>
+  <button class="media-btn" onclick="sendMyLocation()">
+    <span class="bi">📍</span><span class="bl">Lokasi</span>
+  </button>
+</div>
 
         <div class="chat-input-row">
           <button class="chat-plus" id="chatPlus" onclick="toggleMediaMenu()">+</button>
@@ -1634,10 +1757,19 @@ a{color:var(--gold);text-decoration:none}
         <div class="game-tab" onclick="switchGame('gm-tod', this)">🎲 Truth/Dare</div>
       </div>
 
-      <!-- ─── LOCATION ─── -->
-      <div class="game-panel active" id="gm-loc">
+<!-- ─── LOCATION ─── -->
+<div class="game-panel active" id="gm-loc">
 
-        <div class="loc-toggle glass" style="margin-bottom:14px">
+  <div class="loc-status-card idle" id="locStatusCard">
+    <div class="lsc-dot"></div>
+    <div class="lsc-info">
+      <div class="lsc-title" id="locStatusTitle">Lokasi Belum Aktif</div>
+      <div class="lsc-sub" id="locSyncStatus">Izinkan akses GPS untuk mulai</div>
+    </div>
+    <div class="lsc-time" id="locLastTime">-</div>
+  </div>
+
+  <div class="loc-toggle glass" style="margin-bottom:14px">
           <div class="txt">
             <b>Bagikan Lokasi Live</b>
             <span id="liveLocStatus">Aktif · update tiap sentuhan</span>
@@ -2219,18 +2351,74 @@ async function testGitHubToken(token){
   } catch(e){ return { ok: false, msg: 'Network error.', user: me.login }; }
 }
 
-/* ═══════════ UPLOAD (catbox.moe) ═══════════ */
-const UPLOAD_URL = 'https://catbox.moe/user/api.php';
-async function uploadToCatbox(file){
+/* ═══════════ UPLOAD (multi-service fallback) ═══════════ */
+async function uploadFile(file){
+  const services = [
+    { name: 'catbox',   fn: uploadCatbox },
+    { name: 'uguu.se',  fn: uploadUguu },
+    { name: 'tmpfiles', fn: uploadTmpfiles },
+    { name: '0x0.st',   fn: upload0x0 }
+  ];
+  let lastErr;
+  for (const svc of services){
+    try {
+      console.log(`[upload] → ${svc.name} (${Math.round(file.size/1024)}KB)`);
+      const url = await svc.fn(file);
+      if (url && typeof url === 'string' && url.startsWith('http')){
+        console.log(`[upload] ✅ ${svc.name}: ${url}`);
+        return url;
+      }
+      throw new Error('Respons tidak valid');
+    } catch(e){
+      console.warn(`[upload] ❌ ${svc.name}:`, e.message);
+      lastErr = e;
+    }
+  }
+  throw new Error(lastErr ? lastErr.message : 'Semua server upload gagal');
+}
+
+async function uploadCatbox(file){
   const fd = new FormData();
   fd.append('reqtype', 'fileupload');
   fd.append('fileToUpload', file);
-  const r = await fetch(UPLOAD_URL, { method: 'POST', body: fd });
-  if (!r.ok) throw new Error('Upload gagal: ' + r.status);
-  const txt = (await r.text()).trim();
-  if (!txt.startsWith('http')) throw new Error('Upload response tidak valid');
-  return txt;
+  const r = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: fd });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = (await r.text()).trim();
+  if (!t.startsWith('http')) throw new Error('catbox: ' + t.slice(0, 60));
+  return t;
 }
+
+async function uploadUguu(file){
+  const fd = new FormData();
+  fd.append('files[]', file);
+  const r = await fetch('https://uguu.se/upload.php', { method: 'POST', body: fd });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  if (!j.success || !j.files || !j.files[0] || !j.files[0].url) throw new Error('Respons invalid');
+  return j.files[0].url;
+}
+
+async function uploadTmpfiles(file){
+  const fd = new FormData();
+  fd.append('file', file);
+  const r = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  if (j.status !== 'success' || !j.data || !j.data.url) throw new Error('Respons invalid');
+  // Convert ke direct link
+  return j.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+}
+
+async function upload0x0(file){
+  const fd = new FormData();
+  fd.append('file', file);
+  const r = await fetch('https://0x0.st', { method: 'POST', body: fd });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = (await r.text()).trim();
+  if (!t.startsWith('http')) throw new Error('Respons invalid');
+  return t;
+}
+
 async function compressImage(file, maxSize, quality){
   maxSize = maxSize || 1600; quality = quality || 0.85;
   return new Promise((resolve, reject) => {
@@ -2773,7 +2961,7 @@ $('fileInput').addEventListener('change', async (e) => {
   const hide = showUploadBar('Mengompres & upload gambar…');
   try {
     const compressed = await compressImage(f, 1600, .85);
-    const url = await uploadToCatbox(compressed);
+    const url = await uploadFile(compressed);
     hide();
     sendMessage({ text: '', media: { type: 'image', url } });
   } catch(err){ hide(); toast('⚠️', 'Upload gagal', err.message || 'Coba lagi'); }
@@ -2785,11 +2973,232 @@ $('fileVideoInput').addEventListener('change', async (e) => {
   if (f.size > 100 * 1024 * 1024){ toast('⚠️', 'Video terlalu besar', 'Maksimal 100MB'); return; }
   const hide = showUploadBar('Upload video… (bisa lama)');
   try {
-    const url = await uploadToCatbox(f);
+    const url = await uploadFile(f);
     hide();
     sendMessage({ text: '', media: { type: 'video', url } });
   } catch(err){ hide(); toast('⚠️', 'Upload gagal', err.message || 'Coba lagi'); }
 });
+
+/* ═══════════ LIVE CAMERA ═══════════ */
+let camStream = null;
+let camFacing = 'environment';
+let camMode = 'photo';
+let camRecorder = null;
+let camChunks = [];
+let camRecStart = 0;
+let camTimerInt = null;
+
+async function openCamera(mode){
+  camMode = mode || 'photo';
+  const ov = $('cameraOverlay');
+  if (!ov) return;
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('⚠️', 'Kamera tidak didukung', 'Browser kamu tidak support kamera');
+    return;
+  }
+
+  try {
+    // Tutup stream lama kalau ada
+    if (camStream){
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: mode === 'video'
+    });
+    const vid = $('cameraVideo');
+    vid.srcObject = camStream;
+    await vid.play().catch(()=>{});
+
+    ov.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    setCamMode(camMode);
+
+    // Reset shutter state
+    const sh = $('camShutter');
+    if (sh) sh.classList.remove('recording');
+    const tm = $('camTimer');
+    if (tm) tm.classList.remove('show');
+  } catch(e){
+    console.error('[camera]', e);
+    let msg = e.message || 'Izinkan akses kamera';
+    if (e.name === 'NotAllowedError') msg = 'Akses kamera ditolak. Buka Settings browser → izinkan kamera.';
+    if (e.name === 'NotFoundError') msg = 'Tidak ada kamera terdeteksi.';
+    toast('⚠️', 'Kamera gagal', msg, 6000);
+  }
+}
+
+function closeCamera(){
+  const ov = $('cameraOverlay');
+  if (ov) ov.classList.remove('show');
+
+  if (camRecorder && camRecorder.state === 'recording'){
+    try { camRecorder.stop(); } catch(e){}
+  }
+  camRecorder = null;
+
+  if (camStream){
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  const vid = $('cameraVideo');
+  if (vid) vid.srcObject = null;
+
+  clearInterval(camTimerInt);
+  camTimerInt = null;
+
+  const sh = $('camShutter'); if (sh) sh.classList.remove('recording');
+  const tm = $('camTimer'); if (tm) tm.classList.remove('show');
+
+  document.body.style.overflow = '';
+}
+
+function setCamMode(mode){
+  camMode = mode;
+  const pBtn = $('camModePhoto');
+  const vBtn = $('camModeVideo');
+  if (pBtn) pBtn.classList.toggle('active', mode === 'photo');
+  if (vBtn) vBtn.classList.toggle('active', mode === 'video');
+
+  // Restart stream biar audio sesuai mode
+  if (camStream){
+    const hasAudio = camStream.getAudioTracks().length > 0;
+    if (mode === 'video' && !hasAudio){
+      // Perlu re-open dengan audio
+      reinitCameraStream();
+    } else if (mode === 'photo' && hasAudio){
+      reinitCameraStream();
+    }
+  }
+}
+
+async function reinitCameraStream(){
+  if (!camStream) return;
+  try {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: camMode === 'video'
+    });
+    const vid = $('cameraVideo');
+    vid.srcObject = camStream;
+    await vid.play().catch(()=>{});
+  } catch(e){ console.warn('[camera rein]', e); }
+}
+
+async function flipCamera(){
+  camFacing = camFacing === 'user' ? 'environment' : 'user';
+  if (!camStream) return;
+  try {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: camMode === 'video'
+    });
+    const vid = $('cameraVideo');
+    vid.srcObject = camStream;
+    await vid.play().catch(()=>{});
+  } catch(e){ toast('⚠️', 'Gagal balik kamera'); }
+}
+
+async function camShutterClick(){
+  if (camMode === 'photo') await capturePhoto();
+  else {
+    if (camRecorder && camRecorder.state === 'recording') stopVideoRecording();
+    else await startVideoRecording();
+  }
+}
+
+async function capturePhoto(){
+  const vid = $('cameraVideo');
+  if (!vid || !vid.videoWidth){ toast('⚠️','Kamera belum siap'); return; }
+
+  const sh = $('camShutter');
+  if (sh){
+    sh.style.transform = 'scale(.88)';
+    setTimeout(() => sh.style.transform = '', 140);
+  }
+
+  const cvs = document.createElement('canvas');
+  cvs.width = vid.videoWidth;
+  cvs.height = vid.videoHeight;
+  const ctx = cvs.getContext('2d');
+  if (camFacing === 'user'){ ctx.translate(cvs.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(vid, 0, 0);
+
+  cvs.toBlob(async (blob) => {
+    if (!blob){ toast('⚠️','Gagal capture'); return; }
+    closeCamera();
+    const hide = showUploadBar('Upload foto…');
+    try {
+      const file = new File([blob], 'photo.jpg', { type: 'image/jpeg' });
+      const compressed = await compressImage(file, 1600, .85);
+      const url = await uploadFile(compressed);
+      hide();
+      sendMessage({ text: '', media: { type: 'image', url } });
+    } catch(e){
+      hide();
+      toast('⚠️', 'Upload gagal', e.message || 'Coba lagi');
+    }
+  }, 'image/jpeg', .9);
+}
+
+async function startVideoRecording(){
+  if (!camStream){ toast('⚠️','Kamera belum siap'); return; }
+  try {
+    let mimeType = 'video/webm;codecs=vp8,opus';
+    if (!MediaRecorder.isTypeSupported(mimeType)){
+      mimeType = 'video/webm';
+      if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/mp4';
+    }
+    const mr = new MediaRecorder(camStream, { mimeType });
+    camChunks = [];
+    mr.ondataavailable = e => { if (e.data.size > 0) camChunks.push(e.data); };
+    mr.onstop = async () => {
+      clearInterval(camTimerInt);
+      const blob = new Blob(camChunks, { type: mr.mimeType || 'video/webm' });
+      closeCamera();
+      if (blob.size < 5000){ toast('⚠️','Video terlalu pendek'); return; }
+      const hide = showUploadBar('Upload video… (bisa lama)');
+      try {
+        const file = new File([blob], 'video.webm', { type: blob.type });
+        const url = await uploadFile(file);
+        hide();
+        sendMessage({ text: '', media: { type: 'video', url } });
+      } catch(e){
+        hide();
+        toast('⚠️', 'Upload video gagal', e.message || 'Coba lagi');
+      }
+    };
+    camRecorder = mr;
+    camRecStart = now();
+    mr.start(1000);
+
+    const sh = $('camShutter'); if (sh) sh.classList.add('recording');
+    const tm = $('camTimer');
+    if (tm){
+      tm.classList.add('show');
+      const t = $('camTimerTxt');
+      if (t) t.textContent = '00:00';
+    }
+    camTimerInt = setInterval(() => {
+      const s = Math.floor((now() - camRecStart) / 1000);
+      const el = $('camTimerTxt');
+      if (el) el.textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+    }, 300);
+  } catch(e){
+    console.error('[camRec]', e);
+    toast('⚠️', 'Rekam gagal', e.message || 'Coba lagi');
+  }
+}
+
+function stopVideoRecording(){
+  if (camRecorder && camRecorder.state === 'recording'){
+    try { camRecorder.stop(); } catch(e){}
+  }
+}
 
 /* ═══════════ VOICE RECORDING ═══════════ */
 async function toggleRecording(){
@@ -2819,7 +3228,7 @@ async function toggleRecording(){
       const hide = showUploadBar('Upload voice…');
       try {
         const file = new File([blob], 'voice.webm', { type: 'audio/webm' });
-        const url = await uploadToCatbox(file);
+        const url = await uploadFile(file);
         hide();
         sendMessage({ text: '', media: { type: 'audio', url } });
       } catch(err){ hide(); toast('⚠️', 'Upload voice gagal', err.message || 'Coba lagi'); }
@@ -2961,7 +3370,28 @@ async function pullLocation(){
 }
 
 function showLocBadge(){
-  const b = $('locBadge'); if (b) b.classList.add('show');
+  updateLocStatusCard();
+}
+
+function updateLocStatusCard(){
+  const card = $('locStatusCard');
+  if (!card) return;
+  const mine = State.location[State.me] || (State.myCoords ? { ...State.myCoords, time: now() } : null);
+  const title = $('locStatusTitle');
+  const sub = $('locSyncStatus');
+  const timeEl = $('locLastTime');
+
+  if (mine){
+    card.classList.remove('idle');
+    if (title) title.textContent = '📍 Lokasi Aktif';
+    if (sub) sub.textContent = 'Update otomatis tiap 25 detik';
+    if (timeEl) timeEl.textContent = fmtRel(mine.time);
+  } else {
+    card.classList.add('idle');
+    if (title) title.textContent = 'Lokasi Belum Aktif';
+    if (sub) sub.textContent = 'Izinkan akses GPS untuk mulai';
+    if (timeEl) timeEl.textContent = '-';
+  }
 }
 
 function haversine(lat1, lon1, lat2, lon2){
@@ -3071,6 +3501,7 @@ function renderLocation(){
     const ld = $('locDistance'); if (ld) ld.style.display = 'none';
   }
   updateMapLiveBadge();
+  updateLocStatusCard();
 }
 
 function openMapLink(lat, lng){
@@ -4170,4 +4601,4 @@ window.addEventListener('load', () => {
 
 </script>
 </body>
-        </html>
+</html>
