@@ -1,12 +1,12 @@
 {
   "name": "Cimol",
   "level": 1,
-  "xp": 5,
-  "hunger": 100,
-  "happiness": 85,
-  "energy": 80,
-  "cleanliness": 80,
-  "lastUpdate": 1791729248001,
+  "xp": 13,
+  "hunger": 93.99559333333333,
+  "happiness": 100,
+  "energy": 69.99632777777778,
+  "cleanliness": 79.99779666666667,
+  "lastUpdate": 1791729250645,
   "log": [
     {
       "id": "mv3xbz05jpttqy",
@@ -15,6 +15,14 @@
       "text": "kasih makan",
       "icon": "🍖",
       "time": 1791729246965
+    },
+    {
+      "id": "mv3xc1ed8bou8l",
+      "by": "jeje",
+      "action": "play",
+      "text": "ajak main",
+      "icon": "🎾",
+      "time": 1791729250069
     }
   ]
 }
