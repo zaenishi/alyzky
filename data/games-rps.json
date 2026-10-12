@@ -5,5 +5,11 @@
     "jeje": 0
   },
   "picks": {},
-  "lastResult": null
+  "lastResult": null,
+  "lobby": {
+    "started": false,
+    "alyzReady": true,
+    "jejeReady": false,
+    "startedAt": null
+  }
 }
