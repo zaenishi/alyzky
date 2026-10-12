@@ -1,0 +1,25 @@
+{
+  "lobby": {
+    "started": false,
+    "alyzReady": true,
+    "jejeReady": false,
+    "startedAt": null
+  },
+  "board": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "turn": "alyz",
+  "winner": null,
+  "score": {
+    "alyz": 0,
+    "jeje": 0
+  }
+}
