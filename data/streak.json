@@ -2,14 +2,17 @@
   "days": 1,
   "lives": 3,
   "best": 1,
-  "totalDays": 1,
+  "totalDays": 2,
   "lastAlyz": null,
-  "lastJeje": "2026-10-12",
-  "lastDoneDate": null,
+  "lastJeje": null,
+  "lastDoneDate": "2026-10-12",
   "history": [
     {
       "d": "2026-10-11",
       "ok": true
+    },
+    {
+      "d": "2026-10-12"
     }
   ],
   "lastCheck": "2026-10-11"
